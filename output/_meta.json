@@ -1,7 +1,7 @@
 {
   "source": "OCHA FTS Visualization Tool (PreCheck), Power BI publish-to-web",
-  "dashboard_data_date": "2026-11-28",
-  "generated_at": "2026-11-30 04:15 UTC",
+  "dashboard_data_date": "2026-11-30",
+  "generated_at": "2026-12-01 04:18 UTC",
   "plans": 33,
   "plans_without_people_data": [
     "Lebanon",
@@ -12,10 +12,10 @@
     "Global Humanitarian Overview (Plan not yet defined)"
   ],
   "totals": {
-    "prioritized_coverage": 0.5867762727859377,
-    "prioritized_funding_usd": 14625439380.140455,
+    "prioritized_coverage": 0.586909024471946,
+    "prioritized_funding_usd": 14628748225.140457,
     "prioritized_requirements_usd": 24925069500,
-    "total_gho_funding_usd": 15900201572,
+    "total_gho_funding_usd": 15903510418,
     "total_gho_requirements_usd": 35060481532
   }
 }
