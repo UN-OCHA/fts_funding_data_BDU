@@ -1,21 +1,22 @@
 {
   "source": "OCHA FTS Visualization Tool (PreCheck), Power BI publish-to-web",
-  "dashboard_data_date": "2026-12-05",
-  "generated_at": "2026-12-06 04:13 UTC",
-  "plans": 33,
+  "dashboard_data_date": "2026-12-06",
+  "generated_at": "2026-12-07 04:15 UTC",
+  "plans": 34,
   "plans_without_people_data": [
     "Lebanon",
     "Cuba Plan of Action \u2013 Response to Hurricane Melissa",
     "Islamic Republic of Iran Flash March - May",
     "Nepal Rasuwa Flood",
     "Honduras Drought",
+    "Papua New Guinea - El Ni\u00f1o Drought Response Plan",
     "Global Humanitarian Overview (Plan not yet defined)"
   ],
   "totals": {
-    "prioritized_coverage": 0.5946431664095342,
-    "prioritized_funding_usd": 14821522250.457705,
+    "prioritized_coverage": 0.5946496166623608,
+    "prioritized_funding_usd": 14821683023.457703,
     "prioritized_requirements_usd": 24925069500,
-    "total_gho_funding_usd": 16106158572,
-    "total_gho_requirements_usd": 35060489692
+    "total_gho_funding_usd": 16106319345,
+    "total_gho_requirements_usd": 35067169692
   }
 }
