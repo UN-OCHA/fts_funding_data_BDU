@@ -1,5 +1,5 @@
-# Cached copy of the Power BI report definition (~2 MB, refetched every 6 hours)
-.model_cache.json
+# The shared dashboard reader, fetched by the workflow (see update_data.py)
+_shared/
 
 __pycache__/
 *.pyc

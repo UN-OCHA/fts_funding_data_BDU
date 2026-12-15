@@ -87,6 +87,16 @@ Python 3.10+, standard library only — no `pip install` step.
 The read depends on three things inside the FTS report that can change if that team
 rebuilds it:
 
+The dashboard reader, `ocha_fts_pbi.py`, is not in this repository. It is shared with the
+`ocha-bdu-data` skill and lives in
+[ocha_claude_skills_BDU](https://github.com/UN-OCHA/ocha_claude_skills_BDU/tree/main/plugins/ocha-bdu/skills/ocha-bdu-data/scripts);
+the workflow fetches it on every run. A fix to the reader is made and published there once,
+and this tracker uses it the next morning. For a manual run, keep the skill installed or set
+`OCHA_FTS_PBI_DIR` to the folder that holds the file.
+
+Fixed so far: the report switched to Power BI’s newer PBIR format around 10 December 2026
+(runs failed 10–15 December until the reader learned to read it).
+
 1. **The cluster host** (`CLUSTER` in `ocha_fts_pbi.py`) — a wrong host returns 404. Open
    the dashboard in a browser and read the `wabi-*` entry from
    `performance.getEntriesByType('resource')`.
@@ -103,4 +113,4 @@ rebuilds it:
 
 ## Repository
 
-- **GitHub**: [UN-OCHA/gho-prioritized-tracker-BDU](https://github.com/UN-OCHA/gho-prioritized-tracker-BDU)
+- **GitHub**: [UN-OCHA/fts_funding_data_BDU](https://github.com/UN-OCHA/fts_funding_data_BDU)

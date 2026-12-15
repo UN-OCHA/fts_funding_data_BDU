@@ -50,14 +50,32 @@ import re
 import sys
 from datetime import date, datetime, timezone
 
-import ocha_fts_pbi as pbi
+# The Power BI reader (ocha_fts_pbi.py) is shared with the ocha-bdu-data skill and lives in
+# ONE place: the OCHA BDU Claude plugin repository (UN-OCHA/ocha_claude_skills_BDU,
+# plugins/ocha-bdu/skills/ocha-bdu-data/scripts/). The workflow checks that file out into
+# _shared/ and points OCHA_FTS_PBI_DIR at it; on a Mac with the skill installed it is found
+# in ~/.claude/skills. Load-bearing: don't copy the file back into this repository. Two copies
+# drift, and when the dashboard was republished in a new format (Dec 2026) both had to be fixed.
+_PBI_DIRS = [
+    os.environ.get("OCHA_FTS_PBI_DIR"),
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "_shared"),
+    os.path.expanduser("~/.claude/skills/ocha-bdu-data/scripts"),
+]
+_PBI_DIR = next((d for d in _PBI_DIRS if d and os.path.isfile(os.path.join(d, "ocha_fts_pbi.py"))), None)
+if _PBI_DIR is None:
+    raise SystemExit(
+        "ABORT: ocha_fts_pbi.py not found. Set OCHA_FTS_PBI_DIR to the folder that holds it: "
+        "plugins/ocha-bdu/skills/ocha-bdu-data/scripts in UN-OCHA/ocha_claude_skills_BDU."
+    )
+sys.path.insert(0, _PBI_DIR)
+import ocha_fts_pbi as pbi  # noqa: E402
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 OUTPUT_DIR = os.path.join(SCRIPT_DIR, "output")
 PEOPLE_CSV = os.path.join(SCRIPT_DIR, "people_data.csv")
 
 # Visuals on the dashboard's "OnePager (87 Days)" page. If the FTS team rebuilds the
-# report these ids change; `python ocha_fts_pbi.py <page>` lists the current ones.
+# report these ids change; `python ocha_fts_pbi.py <page>` (in the shared folder above) lists them.
 VISUAL_PLANS = "c056db16e838338ec71e"  # "By GHO Plans (in USD)"
 VISUAL_DATA_DATE = "c299af827dcd82be601b"  # "FTS API checksum date"
 # The headline figures. Until 2 Oct 2026 each had its own card on the page. The FTS team

@@ -31,8 +31,21 @@ jobs:
         with:
           python-version: "3.11"
 
+      # The dashboard reader is shared with the ocha-bdu-data skill and lives only in the
+      # public plugin repository; fetch just that one file. If this step fails, the file was
+      # moved there: update the path here and in update_data.py.
+      - name: Get the shared dashboard reader
+        uses: actions/checkout@v4
+        with:
+          repository: UN-OCHA/ocha_claude_skills_BDU
+          path: _shared
+          sparse-checkout: plugins/ocha-bdu/skills/ocha-bdu-data/scripts/ocha_fts_pbi.py
+          sparse-checkout-cone-mode: false
+
       # No dependency install step: the tracker is standard library only.
       - name: Read the dashboard and rebuild the CSVs
+        env:
+          OCHA_FTS_PBI_DIR: _shared/plugins/ocha-bdu/skills/ocha-bdu-data/scripts
         run: python update_data.py
 
       - name: Commit if the numbers moved
